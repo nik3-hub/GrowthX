@@ -1,0 +1,191 @@
+{
+    "version": "1.0.0",
+    "widgets": [
+        {
+            "uri": "/holdings-list",
+            "name": "Holdings List",
+            "description": "Normalized portfolio holdings — every line item with symbol, company, asset type, quantity, average buy price, and sector. Shows the unified view from fragmented sources.",
+            "examples": [
+                {
+                    "name": "Moderate Investor",
+                    "description": "Normalized holdings for the moderate sample investor",
+                    "data": {
+                        "investor_id": "demo_moderate_001",
+                        "risk_profile": "moderate",
+                        "investment_goal": "long_term_growth",
+                        "preferred_sectors": ["Banking", "IT"],
+                        "source": "broker_csv (Zerodha-style) + bank JSON (HDFC)",
+                        "holdings": [
+                            { "symbol": "HDFCBANK.NS", "display_symbol": "HDFCBANK", "company_name": "HDFC Bank", "asset_type": "equity", "quantity": 15, "avg_buy_price": 1600, "sector": "Banking" },
+                            { "symbol": "TCS.NS", "display_symbol": "TCS", "company_name": "Tata Consultancy Services", "asset_type": "equity", "quantity": 8, "avg_buy_price": 3550, "sector": "IT" },
+                            { "symbol": "RELIANCE.NS", "display_symbol": "RELIANCE", "company_name": "Reliance Industries", "asset_type": "equity", "quantity": 10, "avg_buy_price": 2500, "sector": "Energy" }
+                        ]
+                    }
+                }
+            ],
+            "tags": ["holdings", "portfolio", "list", "normalized"]
+        },
+        {
+            "uri": "/portfolio-dashboard",
+            "name": "Portfolio Dashboard",
+            "description": "Visual portfolio summary — total value, P/L, sector allocation chart, top holdings, and concentration alerts",
+            "examples": [
+                {
+                    "name": "Moderate Investor",
+                    "description": "Portfolio summary for the moderate sample investor",
+                    "data": {
+                        "investor_id": "demo_moderate_001",
+                        "risk_profile": "moderate",
+                        "currency": "INR",
+                        "total_value": 116740,
+                        "total_cost": 105640,
+                        "unrealized_pl": 11100,
+                        "pl_percent": 10.5,
+                        "equity_percent": 100,
+                        "top_holdings": [
+                            { "symbol": "TCS.NS", "display_symbol": "TCS", "company_name": "Tata Consultancy Services", "weight": 26.4, "market_value": 30800, "unrealized_pl_pct": 8.5 },
+                            { "symbol": "HDFCBANK.NS", "display_symbol": "HDFCBANK", "company_name": "HDFC Bank", "weight": 21.6, "market_value": 25200, "unrealized_pl_pct": 5.0 }
+                        ],
+                        "sector_allocation": [
+                            { "sector": "IT", "percent": 43.0 },
+                            { "sector": "Banking", "percent": 36.4 },
+                            { "sector": "Energy", "percent": 23.5 }
+                        ],
+                        "alerts": [
+                            "Top holding TCS is 26.4% of the portfolio — concentrated.",
+                            "IT exposure is 43.0% — sector-concentrated."
+                        ]
+                    }
+                }
+            ],
+            "tags": ["portfolio", "summary", "finance", "dashboard"]
+        },
+        {
+            "uri": "/risk-scorecard",
+            "name": "Risk Scorecard",
+            "description": "Portfolio risk health score (0-100) with color-coded ring gauge and severity-flagged risk findings",
+            "examples": [
+                {
+                    "name": "Aggressive Investor",
+                    "description": "Risk check for the aggressive sample investor",
+                    "data": {
+                        "risk_profile": "aggressive",
+                        "score": 68,
+                        "risk_level": "medium",
+                        "risk_flags": [
+                            { "code": "SINGLE_STOCK_CONCENTRATION", "severity": "critical", "message": "Single-stock concentration in RELIANCE at 31.0% (limit for aggressive: 30%)." },
+                            { "code": "SECTOR_CONCENTRATION", "severity": "warning", "message": "Energy exposure at 52.0% exceeds the 50% limit for a aggressive investor." },
+                            { "code": "UNDERDIVERSIFIED", "severity": "warning", "message": "Only 4 distinct holding(s). Consider at least 5 for adequate diversification." }
+                        ]
+                    }
+                }
+            ],
+            "tags": ["risk", "scorecard", "health", "finance"]
+        },
+        {
+            "uri": "/news-feed",
+            "name": "Relevant News Feed",
+            "description": "Portfolio-filtered financial news — only articles relevant to held securities and sectors, each with a relevance score and plain-language reason",
+            "examples": [
+                {
+                    "name": "Moderate Investor News",
+                    "description": "Relevant news for the moderate sample investor",
+                    "data": {
+                        "matched_against": {
+                            "symbols": ["HDFCBANK.NS", "ICICIBANK.NS", "TCS.NS", "INFY.NS", "RELIANCE.NS"],
+                            "sectors": ["Banking", "IT", "Energy"]
+                        },
+                        "total_returned": 3,
+                        "articles": [
+                            {
+                                "id": "n1",
+                                "title": "HDFC Bank Q1 net profit beats estimates; NIM holds steady",
+                                "summary": "India's largest private lender reported stronger-than-expected Q1 earnings.",
+                                "source": "Economic Times",
+                                "url": "https://example.com/news/hdfc-q1",
+                                "published_at": "2026-07-16T09:10:00Z",
+                                "relevance": "high",
+                                "relevance_score": 8,
+                                "linked_holdings": ["HDFCBANK.NS", "ICICIBANK.NS"],
+                                "reason": "Directly references HDFCBANK.NS, ICICIBANK.NS held in your portfolio."
+                            },
+                            {
+                                "id": "n3",
+                                "title": "IT pack under pressure as US clients defer discretionary spend",
+                                "summary": "Tier-1 IT services firms face near-term demand headwinds.",
+                                "source": "Business Standard",
+                                "url": "https://example.com/news/it-headwinds",
+                                "published_at": "2026-07-15T14:20:00Z",
+                                "relevance": "high",
+                                "relevance_score": 8,
+                                "linked_holdings": ["TCS.NS", "INFY.NS"],
+                                "reason": "Directly references TCS.NS, INFY.NS held in your portfolio."
+                            }
+                        ]
+                    }
+                }
+            ],
+            "tags": ["news", "finance", "relevance", "feed"]
+        },
+        {
+            "uri": "/rebalance-tips",
+            "name": "Rebalance Suggestions",
+            "description": "Educational rebalancing recommendations — numbered steps with a risk-level badge and compliance disclaimer",
+            "examples": [
+                {
+                    "name": "Moderate Rebalance",
+                    "description": "Rebalance suggestions for a moderate investor",
+                    "data": {
+                        "investor_id": "demo_moderate_001",
+                        "risk_profile": "moderate",
+                        "risk_level": "medium",
+                        "suggestions": [
+                            "Trim TCS toward 15–20% of portfolio value to reduce single-name risk.",
+                            "Reduce IT allocation toward the threshold for your profile and redeploy across uncorrelated sectors.",
+                            "Broaden the portfolio with additional names or a broad-market index ETF to improve diversification."
+                        ],
+                        "disclaimer": "Educational allocation guidance only — not investment advice. Consult a SEBI-registered investment adviser before acting."
+                    }
+                }
+            ],
+            "tags": ["rebalance", "suggestions", "finance", "education"]
+        },
+        {
+            "uri": "/regulatory-alerts",
+            "name": "Regulatory Alerts",
+            "description": "Curated SEBI / RBI / Ministry of Finance policy updates matched to the investor's actual sector exposures, with relevance scoring and affected-exposure tags",
+            "examples": [
+                {
+                    "name": "Aggressive Regulatory Alerts",
+                    "description": "Regulatory alerts for an aggressive investor",
+                    "data": {
+                        "matched_against_sectors": ["Energy", "Consumer Tech"],
+                        "total_returned": 2,
+                        "alerts": [
+                            {
+                                "id": "sebi-smallcap-disclosure-2026",
+                                "title": "SEBI tightens disclosure & ASM norms for smallcap and midcap stocks",
+                                "source": "SEBI",
+                                "effective_date": "2026-07-15",
+                                "affected_exposure": ["Smallcap", "Consumer Tech"],
+                                "relevance": "high",
+                                "reason": "Affects Smallcap, Consumer Tech — present in your portfolio."
+                            },
+                            {
+                                "id": "rbi-digital-lending-2026",
+                                "title": "RBI extends digital lending guidelines to fintech aggregators",
+                                "source": "RBI",
+                                "effective_date": "2026-06-28",
+                                "affected_exposure": ["Banking", "Consumer Tech"],
+                                "relevance": "medium",
+                                "reason": "Affects Consumer Tech — present in your portfolio."
+                            }
+                        ]
+                    }
+                }
+            ],
+            "tags": ["regulatory", "SEBI", "RBI", "alerts", "compliance"]
+        }
+    ],
+    "generatedAt": "2026-07-17T00:00:00.000Z"
+}
